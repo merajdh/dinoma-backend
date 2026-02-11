@@ -61,6 +61,7 @@ class User(AbstractUser):
         unique=True,
 
     )
+    
 
     otp = models.CharField(
         max_length=7,
