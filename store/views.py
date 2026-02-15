@@ -3,6 +3,8 @@ from store.models import Product , Audience , ClothingType  ,Cart , CartOrder , 
 from store.serializer import ProductSerializer , AudienceSerializer , ClothingTypeSerializer ,CartSerializer , CartOrderItemSerializer , CartOrderSerializer
 from rest_framework import generics
 from django.db import transaction
+from django.db.models import Q
+from django.http import JsonResponse
 
 from rest_framework.permissions import AllowAny , IsAuthenticated
 from userauths.models import User
@@ -15,12 +17,21 @@ class AudienceListAPIView(generics.ListAPIView):
     serializer_class = AudienceSerializer
     permission_classes = [AllowAny]
 
-
+class ProductByAudienceAPIView(generics.ListAPIView):
+    serializer_class = ProductSerializer
+    def get_queryset(self):
+        type_id = self.kwargs["type_id"]
+        return Product.objects.filter(clothing_type_id=type_id)
 class ClothingTypeListAPIView(generics.ListAPIView):
     queryset = ClothingType.objects.all()
     serializer_class = ClothingTypeSerializer
     permission_classes = [AllowAny]
 
+class ProductByClothingTypeAPIView(generics.ListAPIView):
+    serializer_class = ProductSerializer
+    def get_queryset(self):
+        type_id = self.kwargs["type_id"]
+        return Product.objects.filter(clothing_type_id=type_id)
 class FeaturedProductListView(generics.ListAPIView):
     serializer_class = ProductSerializer
     queryset = Product.objects.filter(status="published", featured=True).order_by('-id')[:1]
@@ -291,3 +302,16 @@ class CheckoutView(generics.RetrieveAPIView):
         cart = get_object_or_404(CartOrder, oid=order_oid)
         return cart
     
+
+
+class ProductSearchAPIView(generics.ListAPIView):
+    serializer_class = ProductSerializer
+
+    def get_queryset(self):
+        query = self.request.GET.get("q", "")
+
+        return Product.objects.filter(
+            Q(title__icontains=query) |
+            Q(audience__icontains=query) |
+            Q(clothing_type__icontains=query)
+        )

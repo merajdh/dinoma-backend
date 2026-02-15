@@ -27,5 +27,7 @@ urlpatterns = [
     path('cart-delete/<str:cart_id>/<int:item_id>/<int:user_id>/', store_views.CartItemDeleteView.as_view(), name='cart-delete'),
     path('create-order/', store_views.CreateOrderView.as_view(), name='cart-delete'),
     path('checkout/<order_oid>/', store_views.CheckoutView.as_view(), name='checkout'),
+        path("search/", store_views.search_products),
+
 ]
 

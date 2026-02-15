@@ -28,18 +28,21 @@ SECRET_KEY = config("SECRET_KEY")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["merajdh.pythonanywhere.com"]
 
 
 # Application definition
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': config("DB_NAME"),
-        'USER': 'django_user',
+        'NAME': 'merajdh$dinoma_db',
+        'USER': 'merajdh',
         'PASSWORD': config("DB_PASSWORD"),
-        'HOST': 'localhost',
-        'PORT': '3306',
+        'Host': 'merajdh.mysql.pythonanywhere-services.com',
+        'OPTIONS': {
+            'sql_mode': 'traditional',
+        }
+
     }
 }
 INSTALLED_APPS = [
@@ -177,7 +180,10 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 X_FRAME_OPTIONS = "SAMEORIGIN"
 SILENCED_SYSTEM_CHECKS = ["security.W019"]
 
-
+REST_FRAMEWORK = {
+    "DEFAULT_PAGINATION_CLASS": "common.pagination.DefaultPagination",
+    "PAGE_SIZE": 12
+}
 
 
 

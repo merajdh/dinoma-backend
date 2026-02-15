@@ -75,7 +75,7 @@ def send_otp(user):
         "reset_token": token,
     }
 
-    link = f"http://localhost:5173/verify-otp?{urlencode(params)}"
+    link = f"https://merajdh.pythonanywhere.com/verify-otp?{urlencode(params)}"
 
     context = {
         "username": user.username,
@@ -146,7 +146,7 @@ class PasswordEmailVerify(generics.RetrieveAPIView):
                 "reset_token": reset_token
             }
 
-            link = f"http://localhost:5173/create-new-password?{urlencode(params)}"       
+            link = f"https://merajdh.pythonanywhere.com/create-new-password?{urlencode(params)}"       
             merge_data = {
                 'link': link, 
                 'username': user.username, 
